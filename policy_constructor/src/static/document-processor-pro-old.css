@@ -1,0 +1,614 @@
+/* =====================================================
+   PROFESSIONAL DOCUMENT PROCESSOR (Photoshop-style)
+   ===================================================== */
+
+:root {
+    --pro-bg: #2b2b2b;
+    --pro-panel-bg: #3c3c3c;
+    --pro-tool-bg: #4a4a4a;
+    --pro-tool-hover: #5a5a5a;
+    --pro-tool-active: #007acc;
+    --pro-border: #1e1e1e;
+    --pro-text: #cccccc;
+    --pro-text-bright: #ffffff;
+    --pro-accent: #0e639c;
+    --pro-accent-bright: #00a1f1;
+    --pro-shadow: rgba(0, 0, 0, 0.5);
+}
+
+.full-document-processor {
+    background: var(--pro-bg);
+    color: var(--pro-text);
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* =====================
+   TOP MENU BAR
+   ===================== */
+.processor-header-bar {
+    background: linear-gradient(180deg, #4a4a4a 0%, #383838 100%);
+    border-bottom: 1px solid var(--pro-border);
+    padding: 0;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.processor-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 100%;
+}
+
+.processor-header-left .btn {
+    height: 100%;
+    border-radius: 0;
+    border: none;
+    border-right: 1px solid var(--pro-border);
+    background: transparent;
+    color: var(--pro-text);
+    padding: 0 20px;
+    transition: background 0.2s;
+}
+
+.processor-header-left .btn:hover {
+    background: var(--pro-tool-hover);
+}
+
+.processor-file-info {
+    padding: 0 20px;
+    border-right: 1px solid var(--pro-border);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.file-icon {
+    font-size: 24px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+.file-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pro-text-bright);
+}
+
+.file-meta {
+    font-size: 11px;
+    color: var(--pro-text);
+    opacity: 0.8;
+}
+
+.processor-header-right {
+    margin-left: auto;
+    padding-right: 12px;
+}
+
+.stats-badges {
+    display: flex;
+    gap: 8px;
+}
+
+.stat-badge {
+    background: var(--pro-tool-bg);
+    border: 1px solid var(--pro-border);
+    border-radius: 4px;
+    padding: 6px 12px;
+    min-width: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stat-badge.positive {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.stat-badge.negative {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.stat-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--pro-text);
+    opacity: 0.7;
+}
+
+.stat-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--pro-text-bright);
+}
+
+.stat-diff {
+    font-size: 11px;
+    color: var(--pro-text);
+    opacity: 0.8;
+}
+
+/* =====================
+   LEFT TOOLS PANEL (Photoshop-style)
+   ===================== */
+.processor-tools-sidebar {
+    position: fixed;
+    left: 0;
+    top: 48px;
+    bottom: 0;
+    width: 68px;
+    background: linear-gradient(180deg, #3c3c3c 0%, #2b2b2b 100%);
+    border-right: 1px solid var(--pro-border);
+    display: flex;
+    flex-direction: column;
+    padding: 8px 4px;
+    gap: 4px;
+    z-index: 100;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+}
+
+.tool-button {
+    width: 60px;
+    height: 60px;
+    background: var(--pro-tool-bg);
+    border: 1px solid var(--pro-border);
+    border-radius: 6px;
+    color: var(--pro-text);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.tool-button:hover {
+    background: var(--pro-tool-hover);
+    border-color: var(--pro-accent);
+    transform: translateX(2px);
+}
+
+.tool-button:active,
+.tool-button.active {
+    background: var(--pro-accent);
+    border-color: var(--pro-accent-bright);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tool-icon {
+    font-size: 24px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+.tool-label {
+    font-size: 9px;
+    text-align: center;
+    line-height: 1.1;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.tool-separator {
+    height: 1px;
+    background: var(--pro-border);
+    margin: 4px 8px;
+}
+
+/* Tooltip для инструментов */
+.tool-button::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-left: 12px;
+    padding: 6px 12px;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    font-size: 12px;
+    white-space: nowrap;
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 1000;
+}
+
+.tool-button:hover::after {
+    opacity: 1;
+}
+
+/* =====================
+   MAIN CONTENT AREA
+   ===================== */
+.processor-content-area {
+    margin-left: 68px;
+    margin-top: 48px;
+    height: calc(100vh - 48px - 64px);
+}
+
+.comparison-panels-full {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 2px 1fr;
+    gap: 0;
+}
+
+.comparison-divider {
+    background: var(--pro-border);
+    cursor: col-resize;
+    position: relative;
+}
+
+.comparison-divider::after {
+    content: '⋮';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--pro-text);
+    font-size: 16px;
+}
+
+.comparison-panel-full {
+    background: var(--pro-panel-bg);
+    border: 1px solid var(--pro-border);
+    margin: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.comparison-panel-full.before-panel {
+    background: linear-gradient(135deg, rgba(156, 163, 175, 0.08) 0%, rgba(156, 163, 175, 0.02) 100%);
+}
+
+.comparison-panel-full.after-panel {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 100%);
+}
+
+.panel-header-sticky {
+    background: linear-gradient(180deg, #4a4a4a 0%, #383838 100%);
+    border-bottom: 1px solid var(--pro-border);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--pro-text-bright);
+}
+
+.panel-icon {
+    font-size: 18px;
+}
+
+.change-badge {
+    margin-left: 12px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.change-badge.positive {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+.change-badge.negative {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.panel-info {
+    font-size: 11px;
+    color: var(--pro-text);
+    opacity: 0.8;
+}
+
+.panel-content-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    color: var(--pro-text-bright);
+    line-height: 1.6;
+}
+
+.panel-content-scroll::-webkit-scrollbar {
+    width: 14px;
+}
+
+.panel-content-scroll::-webkit-scrollbar-track {
+    background: var(--pro-panel-bg);
+}
+
+.panel-content-scroll::-webkit-scrollbar-thumb {
+    background: var(--pro-tool-bg);
+    border-radius: 7px;
+    border: 3px solid var(--pro-panel-bg);
+}
+
+.panel-content-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--pro-tool-hover);
+}
+
+.doc-paragraph {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    border-left: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.doc-paragraph:hover {
+    background: rgba(255, 255, 255, 0.03);
+    border-left-color: var(--pro-accent);
+}
+
+.before-panel .doc-paragraph {
+    border-left-color: rgba(156, 163, 175, 0.2);
+}
+
+.after-panel .doc-paragraph {
+    border-left-color: rgba(16, 185, 129, 0.2);
+}
+
+/* Markdown форматирование в панелях */
+.panel-content-scroll h2,
+.panel-content-scroll h3,
+.panel-content-scroll h4 {
+    color: var(--pro-text-bright);
+    font-weight: 700;
+    margin: 20px 0 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--pro-border);
+}
+
+.panel-content-scroll h2 {
+    font-size: 20px;
+    border-bottom-width: 2px;
+}
+
+.panel-content-scroll h3 {
+    font-size: 17px;
+}
+
+.panel-content-scroll h4 {
+    font-size: 15px;
+    border-bottom: none;
+}
+
+.panel-content-scroll strong {
+    color: var(--pro-accent-bright);
+    font-weight: 600;
+}
+
+.panel-content-scroll ul,
+.panel-content-scroll ol {
+    padding-left: 24px;
+    margin: 12px 0;
+}
+
+.panel-content-scroll li {
+    margin: 6px 0;
+}
+
+/* =====================
+   BOTTOM TOOLBAR
+   ===================== */
+.processor-footer-bar {
+    position: fixed;
+    bottom: 0;
+    left: 68px;
+    right: 0;
+    height: 64px;
+    background: linear-gradient(180deg, #383838 0%, #2b2b2b 100%);
+    border-top: 1px solid var(--pro-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+    z-index: 50;
+}
+
+.footer-left,
+.footer-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-pro {
+    background: var(--pro-tool-bg);
+    border: 1px solid var(--pro-border);
+    border-radius: 6px;
+    color: var(--pro-text);
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-pro:hover {
+    background: var(--pro-tool-hover);
+    border-color: var(--pro-accent);
+    transform: translateY(-1px);
+}
+
+.btn-pro:active {
+    transform: translateY(0);
+}
+
+.btn-pro.btn-primary {
+    background: var(--pro-accent);
+    border-color: var(--pro-accent-bright);
+    color: white;
+}
+
+.btn-pro.btn-primary:hover {
+    background: var(--pro-accent-bright);
+}
+
+.btn-pro.btn-success {
+    background: #059669;
+    border-color: #10b981;
+    color: white;
+    font-size: 14px;
+    padding: 12px 28px;
+}
+
+.btn-pro.btn-success:hover {
+    background: #10b981;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-pro.btn-danger {
+    background: #dc2626;
+    border-color: #ef4444;
+    color: white;
+}
+
+.btn-pro.btn-danger:hover {
+    background: #ef4444;
+}
+
+/* Export dropdown */
+.export-dropdown {
+    position: relative;
+}
+
+.export-menu {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    margin-bottom: 8px;
+    background: var(--pro-panel-bg);
+    border: 1px solid var(--pro-border);
+    border-radius: 6px;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.5);
+    min-width: 200px;
+    display: none;
+    z-index: 1000;
+}
+
+.export-menu.active {
+    display: block;
+}
+
+.export-menu-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.2s;
+    border-bottom: 1px solid var(--pro-border);
+}
+
+.export-menu-item:last-child {
+    border-bottom: none;
+}
+
+.export-menu-item:hover {
+    background: var(--pro-tool-hover);
+}
+
+.export-icon {
+    font-size: 20px;
+}
+
+.export-info {
+    flex: 1;
+}
+
+.export-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pro-text-bright);
+    margin-bottom: 2px;
+}
+
+.export-desc {
+    font-size: 11px;
+    color: var(--pro-text);
+    opacity: 0.7;
+}
+
+/* =====================
+   RESPONSIVE
+   ===================== */
+@media (max-width: 1200px) {
+    .comparison-panels-full {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
+    
+    .comparison-divider {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .processor-tools-sidebar {
+        width: 56px;
+    }
+    
+    .tool-button {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .tool-label {
+        font-size: 8px;
+    }
+    
+    .processor-content-area {
+        margin-left: 56px;
+    }
+    
+    .processor-footer-bar {
+        left: 56px;
+        flex-direction: column;
+        height: auto;
+        padding: 12px;
+    }
+    
+    .footer-left,
+    .footer-right {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Loading overlay стиль для pro theme */
+.full-document-processor .loading-overlay {
+    background: rgba(43, 43, 43, 0.95);
+}

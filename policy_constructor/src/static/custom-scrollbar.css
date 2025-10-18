@@ -1,0 +1,144 @@
+/* =====================
+   CUSTOM SCROLLBAR
+   ===================== */
+
+/* For Webkit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-surface);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 5px;
+    transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-tertiary);
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: var(--color-text-secondary);
+}
+
+/* Thin scrollbar variant */
+.scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+/* Hidden scrollbar variant */
+.scrollbar-hidden {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+}
+
+/* Accent color scrollbar */
+.scrollbar-accent::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+}
+
+.scrollbar-accent::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent-hover);
+}
+
+/* For Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) var(--color-surface);
+}
+
+/* Smooth scrollbar animation */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        var(--color-border) 0%,
+        var(--color-text-tertiary) 100%
+    );
+}
+
+/* Dark scrollbar for dark backgrounds */
+.dark-scrollbar::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Light scrollbar for light backgrounds */
+.light-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.light-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.light-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Overlay scrollbar (macOS style) */
+.scrollbar-overlay {
+    overflow: overlay;
+}
+
+.scrollbar-overlay::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.scrollbar-overlay::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollbar-overlay::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.scrollbar-overlay::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+    background-clip: padding-box;
+}
+
+/* Scrollbar with corner */
+::-webkit-scrollbar-corner {
+    background: var(--color-surface);
+}
+
+/* Animated gradient scrollbar (fancy) */
+.scrollbar-gradient::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        var(--color-accent) 0%,
+        #0d8f6f 100%
+    );
+    animation: scrollbar-glow 2s ease-in-out infinite;
+}
+
+@keyframes scrollbar-glow {
+    0%, 100% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 1;
+    }
+}
